@@ -9,7 +9,20 @@ body{background:radial-gradient(ellipse at 48% 0%,#302541 0%,#171322 50%,#100e18
 .dialog{background:linear-gradient(125deg,#1c1728fa,#292137fa);border:1px solid #e1b17a;box-shadow:0 9px 24px #0a0716d9,0 0 18px #d59d5e22;left:3%;right:3%;bottom:3%;padding:16px 20px}.dialoghead{gap:15px}.portrait{width:79px;height:79px;border:1px solid #94755a;background:radial-gradient(circle,#67475b,#251b34);image-rendering:auto;object-fit:contain}.who{font-size:19px;color:#f9ca84}.role{font-size:13px;color:#c7b7ce}.line{font-size:clamp(20px,2.5vw,31px);color:#fff0d4}.translation{color:#d0c5d9}.choice{background:#30263e;border-color:#705b78}.choice small{color:#cbbbd3}.choice:hover{background:#473653}.primary{color:#291e27;background:linear-gradient(#ffe0a2,#eab36b);border-color:#ffe4ae}.primary:hover{color:#291e27;background:#ffe8b9}.overlay{background:#150e2088;backdrop-filter:blur(2px)}.modal{background:linear-gradient(150deg,#30243f,#201a2b);border:1px solid #d4a774;box-shadow:0 14px 40px #080510aa;padding:24px;max-width:520px}.modal h2{color:#ffda98}.modal p{color:#e5d4df}.levelcards button{background:#382c47}.levelcards button:hover{background:#4d3b5e}.levelcards small{color:#d8c5d7}.notice{color:#c2aec3}.key{background:#30263e;border-color:#685370;color:#ffe4b8}.status{color:#cab9db}.vocabrow{border-color:#5a4968}.dot{border-color:#927654;background:#2f283c}.dot.done{background:#f6c681;box-shadow:0 0 6px #f0a354}.toast{background:#332340;border-color:#c18f62;color:#fff1d7;z-index:10}
 .avatar-select{display:flex;gap:10px;margin:12px 0}.avatar-option{flex:1;display:flex;align-items:center;gap:10px;justify-content:center;min-height:78px;border:1px solid #72617a;background:#261d37;position:relative;padding:6px}.avatar-option[aria-pressed=true]{border-color:#efc389;box-shadow:0 0 0 2px #e5b37644;background:#4f3857}.avatar-art{height:70px;width:63px;object-fit:contain}.avatar-option b{font:700 16px Georgia,serif}.vocab-modal{max-width:570px}.vocab-modal .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.vocab-q{text-align:center;min-height:80px;display:grid;place-items:center;font:700 32px Georgia,serif;color:#ffe1a5;padding:12px}.vocab-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vocab-options button{min-height:54px}.vocab-options button.good{background:#275340;border-color:#abdfb8}.vocab-options button.bad{background:#623039;border-color:#dc979b}.vocab-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-top:12px}.vocab-stat{font-size:13px;color:#d8c7d8}.hint{font-size:13px;color:#baa9c1}.vocab-feedback{min-height:24px;margin-top:10px;color:#ffdb94}.subquest{font-size:13px;color:#cab7d3}.dialoghead .portrait{flex-shrink:0}.dialog .phaseLabel{font-size:12px;color:#c9b8d3}.menu-small{font-size:13px}.mobiletalk{background:#eab36b;color:#211729}
 @media(max-width:650px){.brand h1{font-size:22px}.shell{padding:7px}.quest small{font-size:11px}.quest{max-width:59%}.game:has(.overlay:not([hidden])){min-height:420px}.modal{padding:14px}.dialog .portrait{width:44px;height:44px}.avatar-option{min-height:53px}.avatar-art{height:48px;width:43px}.avatar-option b{font-size:13px}.vocab-q{font-size:25px}.vocab-options{grid-template-columns:1fr}.vocab-options button{min-height:42px}.chapter{font-size:12px}}
-</style><link rel="stylesheet" href="update.css"><script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" defer></script></head><body><main class="shell">
+</style><link rel="stylesheet" href="update.css"><script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" defer></script>
+<!-- mobile-input-guard:v1 -->
+<style id="mobile-input-guard">
+@media (any-pointer: coarse) {
+  html, body { overscroll-behavior: none; touch-action: manipulation; }
+  body, body * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; -webkit-tap-highlight-color: transparent; }
+  button, [role="button"], a { touch-action: manipulation; }
+  #world, #mobileControls, #mobileControls *, #touch, #touch *, [data-key] { touch-action: none !important; -webkit-user-drag: none; }
+  img { -webkit-user-drag: none; }
+  input, textarea, [contenteditable]:not([contenteditable="false"]), [contenteditable]:not([contenteditable="false"]) * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"]) { font-size: max(16px, 1em) !important; }
+}
+</style>
+</head><body><main class="shell">
 <header class="top"><div class="brand"><div class="flag"></div><div><h1>Bonjour, Voyage!</h1><small>Lantern Festival · Online RPG</small></div></div><div class="settings"><select id="level" aria-label="DELF level"><option>A1</option><option>A2</option><option>B1</option></select><button id="translate" aria-pressed="true">EN on</button><button id="speed">Voice 0.85×</button><button id="onlineButton">🌐 World</button><button id="profileButton" title="Change character and name" aria-label="Change character and name">👤 Profile</button><button id="audioButton" title="Audio settings" aria-label="Audio settings">🎵 Sound</button><button id="chatToggle">💬 Chat</button><button id="academyButton" title="Vocabulary training">✧ Academy</button><button id="book">📖 Journal <span id="wordcount">0</span></button><button id="restart" title="Restart current chapter">↻</button></div></header>
 <section class="game"><canvas id="world" width="960" height="540" tabindex="0" aria-label="Fantasy French village game. Move using WASD or arrow keys; press E to talk."></canvas><div class="hud"><div class="quest"><strong id="questTitle"></strong><small id="questText"></small></div><div class="chapter" id="chapter"></div></div><div class="toast" id="toast" role="status"></div><div id="mobileControls" class="map-controls"><div class="touch" id="touch"><button class="up" data-key="ArrowUp" aria-label="Move up">▲</button><button class="left" data-key="ArrowLeft" aria-label="Move left">◀</button><button class="down" data-key="ArrowDown" aria-label="Move down">▼</button><button class="right" data-key="ArrowRight" aria-label="Move right">▶</button></div><button class="mobiletalk primary" id="talk">💬 Talk</button><button class="mobiletalk" id="emoteButton">✨ Emote</button></div><div id="emoteMenu" class="emote-menu" hidden><button data-emote="wave">👋 Salut</button><button data-emote="heart">💗 Merci</button><button data-emote="dance">🎉 Bravo</button><button data-emote="think">💭 Hmm</button><button data-emote="spark">✨ Magie</button></div>
 <section class="dialog" id="dialog" hidden aria-label="Conversation"><div class="dialoghead"><canvas class="portrait" id="portrait" width="110" height="110"></canvas><div><div class="who" id="who"></div><div class="role" id="role"></div></div><div class="spacer"></div><button id="listen" title="Listen to French" aria-label="Listen to French">🔊 Listen</button><button class="close" id="close" aria-label="Close conversation">✕</button></div><div class="phaseLabel" id="phaseLabel"></div><div class="line" id="fr"></div><div class="translation" id="en"></div><div class="choices" id="choices"></div><div class="status" id="voiceStatus"></div><div class="actions" id="actions"></div></section>
@@ -186,4 +199,30 @@ window.addEventListener('keyup',e=>{if(physical[e.code])keys[physical[e.code]]=f
 $('talk').onclick=talk;
 canvas.onclick=e=>{if(!started||!$('start').hidden||current!==null||!$('academy').hidden||!$('journal').hidden||!$('finish').hidden)return;let r=canvas.getBoundingClientRect(),x=typeof worldPoint==='function'?worldPoint(e.clientX,e.clientY).x:(e.clientX-r.left)*960/r.width,y=typeof worldPoint==='function'?worldPoint(e.clientX,e.clientY).y:(e.clientY-r.top)*540/r.height;let i=villagers.findIndex(n=>Math.abs(x-n.x)<33&&y>n.y-86&&y<n.y+20);if(i!==-1){if(nearest()===i)openDialog(i);else{let n=villagers[i];go(n.x,n.y+10>523?n.y-10:n.y+10);pendingNpc=i}}else go(x,y)};
 onlineInit();update();
-</script><script src="enhancements.js"></script></body></html>
+</script><script src="enhancements.js"></script>
+<script id="mobile-input-events">
+(() => {
+  const coarse = matchMedia('(any-pointer: coarse)');
+  const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+  const protectedSurface = "#world, #mobileControls, #mobileControls *, #touch, #touch *, [data-key], button, [role='button']";
+  const closest = (target, selector) => target instanceof Element ? target.closest(selector) : null;
+  const protectedTouches = new Set();
+  function blockNativeMenu(event) { if (coarse.matches && !closest(event.target, editable)) event.preventDefault(); }
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) document.addEventListener(type, blockNativeMenu, {capture:true, passive:false});
+  document.addEventListener('touchstart', event => {
+    for (const touch of event.changedTouches) if (!closest(touch.target, editable) && closest(touch.target, protectedSurface)) protectedTouches.add(touch.identifier);
+  }, {capture:true, passive:false});
+  document.addEventListener('touchmove', event => {
+    if (event.touches.length > 1 && protectedTouches.size && event.cancelable) event.preventDefault();
+  }, {capture:true, passive:false});
+  for (const type of ['touchend','touchcancel']) document.addEventListener(type, event => {
+    for (const touch of event.changedTouches) protectedTouches.delete(touch.identifier);
+  }, {capture:true, passive:true});
+  for (const type of ['gesturestart','gesturechange','gestureend']) document.addEventListener(type, event => {
+    if (coarse.matches && !closest(event.target,editable) && (protectedTouches.size || closest(event.target,protectedSurface)) && event.cancelable) event.preventDefault();
+  }, {capture:true, passive:false});
+  window.addEventListener('blur', () => protectedTouches.clear());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) protectedTouches.clear(); });
+})();
+</script>
+</body></html>
